@@ -126,7 +126,7 @@
       const due = sc[s];
       const assignee_id = roleOf(p.id, s);
       if (s !== "upload") st.tasks.push({ id: tid++, episode_id: e.id, stage: s, channel_id: null, assignee_id, due_date: due, done_at: null });
-      else for (const c of st.channels.filter((c) => c.project_id === p.id)) st.tasks.push({ id: tid++, episode_id: e.id, stage: s, channel_id: c.id, assignee_id, due_date: due, done_at: null });
+      else for (const c of st.channels.filter((c) => c.project_id === p.id && c.publish !== false)) st.tasks.push({ id: tid++, episode_id: e.id, stage: s, channel_id: c.id, assignee_id, due_date: due, done_at: null });
     }
     return e;
   }

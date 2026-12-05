@@ -1,15 +1,15 @@
 // Выпуск: панель с этапами, матрицей языков, озвучкой, ходом монтажа, ссылками и заметками; форма нового выпуска.
-import { api } from "../core/api.js?v=e83a22ea";
+import { api } from "../core/api.js?v=80879188";
 import { byId, kp } from "../core/dom.js?v=3f6425ae";
-import { agoText, closedByBot, esc, fmt, folderLink, langReady, langTag, materialCell, MATERIALS, META, missedExit, publishDaysNote, STAGES, voiceHint, youtubeByLang } from "../core/logic.js?v=0340b73a";
-import { go } from "../core/router.js?v=e224d3d7";
-import { act, ep, epBtn, epHead, epLabel, epTasks, isActive, isCompressedFor, markDone, mem, nextCode, pc, proj, render, S, stageInfo, ui, chan } from "../core/store.js?v=aad1f61d";
-import { haptic, openUrl } from "../core/tg.js?v=ab5bd537";
-import { confirmBox } from "../ui/confirm.js?v=10859c26";
+import { agoText, closedByBot, esc, fmt, folderLink, langReady, langTag, materialCell, MATERIALS, META, missedExit, publishDaysNote, STAGES, voiceHint, youtubeByLang } from "../core/logic.js?v=4be8f70d";
+import { go } from "../core/router.js?v=6023f257";
+import { act, ep, epBtn, epHead, epLabel, epTasks, isActive, isCompressedFor, markDone, mem, nextCode, pc, proj, render, S, stageInfo, ui, chan } from "../core/store.js?v=c09ad039";
+import { haptic, openUrl } from "../core/tg.js?v=bdfba34f";
+import { confirmBox } from "../ui/confirm.js?v=51c2dc40";
 import { icon } from "../ui/icons.js?v=2008de79";
-import { closeLocked, isManaged, LOCK_TEXT, memberOptions, progressBars, sheetHead } from "../ui/parts.js?v=42291787";
-import { questionBlock } from "../ui/question.js?v=ff68a3bd";
-import { canLeave, closeSheet, openEpisodeId, openSheet } from "../ui/sheet.js?v=89730db9";
+import { closeLocked, isManaged, LOCK_TEXT, memberOptions, progressBars, sheetHead } from "../ui/parts.js?v=638eb2a4";
+import { questionBlock } from "../ui/question.js?v=fc120e36";
+import { canLeave, closeSheet, openEpisodeId, openSheet } from "../ui/sheet.js?v=69a996af";
 import { toast } from "../ui/toast.js?v=c026fd86";
 
 /** Для шторки выпуска: «готово» по моему открытому этапу и папка. */

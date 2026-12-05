@@ -1,11 +1,11 @@
 // «Выпуски»: поиск, фильтры, доска и список; вопросы бота по папкам Диска.
-import { api } from "../core/api.js?v=e83a22ea";
-import { agoText, daysBetween, epColumn, esc, fmt, META, missedExit, outToday, STAGES } from "../core/logic.js?v=0340b73a";
-import { currentRoute, go } from "../core/router.js?v=e224d3d7";
-import { act, epHead, episodeDone, mem, pc, proj, rel, render, S, stageInfo, store, ui } from "../core/store.js?v=aad1f61d";
+import { api } from "../core/api.js?v=80879188";
+import { agoText, daysBetween, epColumn, esc, fmt, META, missedExit, outToday, STAGES } from "../core/logic.js?v=4be8f70d";
+import { currentRoute, go } from "../core/router.js?v=6023f257";
+import { act, epHead, episodeDone, mem, pc, proj, rel, render, S, stageInfo, store, ui } from "../core/store.js?v=c09ad039";
 import { icon } from "../ui/icons.js?v=2008de79";
-import { emptyBlock, epHtml, initial, isManaged, onboarding, progressBars, projectChips, sheetHead, stageBadge } from "../ui/parts.js?v=42291787";
-import { closeSheet, openSheet } from "../ui/sheet.js?v=89730db9";
+import { emptyBlock, epHtml, initial, isManaged, onboarding, progressBars, projectChips, sheetHead, stageBadge } from "../ui/parts.js?v=638eb2a4";
+import { closeSheet, openSheet } from "../ui/sheet.js?v=69a996af";
 import { toast } from "../ui/toast.js?v=c026fd86";
 
 // ---------- поиск и фильтры ----------

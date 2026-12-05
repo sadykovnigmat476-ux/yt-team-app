@@ -258,14 +258,30 @@ export function epBtn(S, e) {
 }
 /** Сжатый график: срок сценария уже в прошлом (зеркало isCompressed на сервере). */
 export const isCompressedFor = (S, p, publishDate) => !!publishDate && addDays(publishDate, -(p.script_offset || 0)) < S.today;
-/** Дни выхода каналов — жёсткое правило владельца 2026-11-25 (зеркало PUBLISH_DAYS в domain.ts, ADR 0028). */
+/** Дни выхода каналов — жёсткое правило владельца 2026-11-25, раз в 3 дня с 2026-12-05 (зеркало PUBLISH_DAYS в domain.ts, ADR 0028). */
 export const PUBLISH_DAYS = Object.freeze({
-  3: "even", 2: "even", 8: "even", 7: "even", 10: "even", 23: "even", 24: "even", 25: "even", 12: "even", 15: "even",
-  16: "even", 18: "even", 29: "even", 30: "even",
-  1: "odd", 5: "odd", 9: "odd", 6: "odd", 11: "odd", 13: "odd", 14: "odd", 17: "odd", 19: "odd", 20: "odd", 28: "odd",
-  26: "odd",
+  3: "even", 2: "even", 8: "even", 7: "even", 10: "even",
+  1: "odd", 5: "odd", 9: "odd", 6: "odd", 11: "odd",
+  18: "3a", 23: "3a", 24: "3a", 25: "3a", 29: "3a", 30: "3a", 31: "3a",
+  14: "3b", 17: "3b", 26: "3b", 28: "3b", 32: "3b", 33: "3b", 34: "3b", 35: "3b",
+  12: "3c", 15: "3c", 16: "3c", 13: "3c", 19: "3c", 20: "3c", 36: "3c",
   27: "pause",
 });
+/** Начало сетки «раз в N дней» (зеркало GRID_FROM). */
+export const GRID_FROM = "2026-12-06";
+/** Сетка из правила: «3b» → { every: 3, shift: 1 }; иначе null (зеркало gridOf). */
+export function gridOf(days) {
+  const m = /^([2-9])([a-i])$/.exec(days || "");
+  if (!m) return null;
+  const every = Number(m[1]), shift = m[2].charCodeAt(0) - 97;
+  return shift < every ? { every, shift } : null;
+}
+/** Правило дней выхода словами для формы: «Чётные числа», «Раз в 3 дня (7, 10, 13 дек…)». */
+export function publishDaysLabel(d) {
+  const g = gridOf(d);
+  if (g) return `Раз в ${g.every} дня (${[0, 1, 2].map((i) => fmt(addDays(GRID_FROM, g.shift + i * g.every))).join(", ")}…)`;
+  return d === "even" ? "Чётные числа" : d === "odd" ? "Нечётные числа" : d === "pause" ? "Пауза — новые выпуски не выходят" : "Любые";
+}
 /** Дни выхода проекта: список владельца, иначе база; null — любой день (зеркало publishDaysOf). */
 export function publishDaysOf(p) {
   if (!p) return null;
@@ -276,6 +292,8 @@ export function publishDayFits(p, date) {
   const days = publishDaysOf(p);
   if (!days) return true;
   if (days === "pause") return false;
+  const g = gridOf(days);
+  if (g) return (((daysBetween(GRID_FROM, date) - g.shift) % g.every) + g.every) % g.every === 0;
   return (Number(date.slice(8, 10)) % 2 === 0) === (days === "even");
 }
 export function nextPublishDay(p, from) {
@@ -289,6 +307,13 @@ export function publishDaysNote(p, date) {
   const d = publishDaysOf(p);
   if (!d) return null;
   if (d === "pause") return { fits: false, text: `«${p.name}» на паузе — новые выпуски не выходят.` };
+  const g = gridOf(d);
+  if (g) {
+    const word = `раз в ${g.every} дня`;
+    if (!date) return { fits: true, text: `Дни выхода «${p.name}» — ${word}.` };
+    if (publishDayFits(p, date)) return { fits: true, text: `Дни выхода «${p.name}» — ${word}: ${[0, 1, 2].map((i) => fmt(addDays(date, i * g.every))).join(", ")}…` };
+    return { fits: false, text: `${fmt(date)} — не день выхода. Дни выхода «${p.name}» — ${word}, ближайшая подходящая дата: ${fmt(nextPublishDay(p, date))}.` };
+  }
   const days = d === "even" ? "чётные" : "нечётные";
   if (!date || publishDayFits(p, date)) return { fits: true, text: `Дни выхода «${p.name}» — ${days} числа.` };
   const other = d === "even" ? "нечётное" : "чётное";

@@ -1,16 +1,16 @@
 // «Сейчас»: что ждёт владельца, главная задача крупно, остальное по срочности.
-import { api } from "../core/api.js?v=e83a22ea";
-import { agoText, dueInfo, esc, fmt, folderLink, META, nowBuckets, nowGroups, PREV, stageDay } from "../core/logic.js?v=0340b73a";
-import { currentRoute, go } from "../core/router.js?v=e224d3d7";
-import { act, blocker, ep, epBtn, epLabel, markDone, mem, pc, proj, rel, render, S, ui } from "../core/store.js?v=aad1f61d";
-import { openUrl } from "../core/tg.js?v=ab5bd537";
+import { api } from "../core/api.js?v=80879188";
+import { agoText, dueInfo, esc, fmt, folderLink, META, nowBuckets, nowGroups, PREV, stageDay } from "../core/logic.js?v=4be8f70d";
+import { currentRoute, go } from "../core/router.js?v=6023f257";
+import { act, blocker, ep, epBtn, epLabel, markDone, mem, pc, proj, rel, render, S, ui } from "../core/store.js?v=c09ad039";
+import { openUrl } from "../core/tg.js?v=bdfba34f";
 import { icon } from "../ui/icons.js?v=2008de79";
-import { closeLocked, dueBadge, langChip, LOCK_TEXT, onboarding, progressBars } from "../ui/parts.js?v=42291787";
-import { questionBlock } from "../ui/question.js?v=ff68a3bd";
+import { closeLocked, dueBadge, langChip, LOCK_TEXT, onboarding, progressBars } from "../ui/parts.js?v=638eb2a4";
+import { questionBlock } from "../ui/question.js?v=fc120e36";
 import { toast } from "../ui/toast.js?v=c026fd86";
-import { openEpisode } from "./episode.js?v=dc7eb1fa";
-import { loadFolders, openFolderQuestion } from "./episodes.js?v=3ed3d5fc";
-import { noEmoji } from "./robot.js?v=8f18a8de";
+import { openEpisode } from "./episode.js?v=ac0f0610";
+import { loadFolders, openFolderQuestion } from "./episodes.js?v=bd9ce303";
+import { noEmoji } from "./robot.js?v=8d4747e9";
 
 // ---------- «Ждёт тебя»: решения владельца в одном списке ----------
 const inbox = { data: null, error: null, loading: false, all: false };

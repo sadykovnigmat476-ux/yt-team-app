@@ -1,12 +1,12 @@
 // «Статистика»: команда, языки, выпуски, состояние бота.
-import { esc, fmt, fmtNum, langTag, META, signed } from "../core/logic.js?v=0340b73a";
-import { currentRoute } from "../core/router.js?v=e224d3d7";
-import { api } from "../core/api.js?v=e83a22ea";
-import { chan, proj, render, S, store, ui } from "../core/store.js?v=aad1f61d";
+import { esc, fmt, fmtNum, langTag, META, signed } from "../core/logic.js?v=4be8f70d";
+import { currentRoute } from "../core/router.js?v=6023f257";
+import { api } from "../core/api.js?v=80879188";
+import { chan, proj, render, S, store, ui } from "../core/store.js?v=c09ad039";
 import { icon } from "../ui/icons.js?v=2008de79";
-import { emptyBlock, fullscreenChip, projectChips } from "../ui/parts.js?v=42291787";
+import { emptyBlock, fullscreenChip, projectChips } from "../ui/parts.js?v=638eb2a4";
 import { skeleton } from "../ui/skeleton.js?v=72d04fb7";
-import { table } from "../ui/table.js?v=14e721dc";
+import { table } from "../ui/table.js?v=d1a5d49a";
 
 /** Подпись канала: своё имя, если задано, иначе «Аксиома RU» — проект и язык. Второй канал языка в S.channels нет — имя из ответа. */
 function chName(channelId, lang, name) {

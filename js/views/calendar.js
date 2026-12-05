@@ -1,14 +1,14 @@
 // «Календарь»: выходы и сроки этапов по дням.
-import { api } from "../core/api.js?v=e83a22ea";
+import { api } from "../core/api.js?v=80879188";
 import { byId } from "../core/dom.js?v=3f6425ae";
-import { addDays, dayEvents as dayEventsOf, esc, fmt, formatTag, META, MONTHS, nextPublishDay, PREV, publishDaysNote, WD, weekday } from "../core/logic.js?v=0340b73a";
-import { currentRoute } from "../core/router.js?v=e224d3d7";
-import { act, ep, epHead, episodeDone, epTasks, mem, pc, pcolor, proj, projChannels, render, S, store, ui } from "../core/store.js?v=aad1f61d";
-import { haptic } from "../core/tg.js?v=ab5bd537";
-import { confirmBox } from "../ui/confirm.js?v=10859c26";
+import { addDays, dayEvents as dayEventsOf, esc, fmt, formatTag, META, MONTHS, nextPublishDay, PREV, publishDaysNote, WD, weekday } from "../core/logic.js?v=4be8f70d";
+import { currentRoute } from "../core/router.js?v=6023f257";
+import { act, ep, epHead, episodeDone, epTasks, mem, pc, pcolor, proj, projChannels, render, S, store, ui } from "../core/store.js?v=c09ad039";
+import { haptic } from "../core/tg.js?v=bdfba34f";
+import { confirmBox } from "../ui/confirm.js?v=51c2dc40";
 import { icon } from "../ui/icons.js?v=2008de79";
-import { emptyBlock, projectChips, sheetHead } from "../ui/parts.js?v=42291787";
-import { closeSheet, openSheet } from "../ui/sheet.js?v=89730db9";
+import { emptyBlock, projectChips, sheetHead } from "../ui/parts.js?v=638eb2a4";
+import { closeSheet, openSheet } from "../ui/sheet.js?v=69a996af";
 import { toast } from "../ui/toast.js?v=c026fd86";
 
 const dayEvents = (d) => dayEventsOf(S, d, ui.project);

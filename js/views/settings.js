@@ -1,15 +1,15 @@
 // «Настройки»: команда, проекты, Диск, напоминания; форма проекта.
-import { api } from "../core/api.js?v=e83a22ea";
+import { api } from "../core/api.js?v=80879188";
 import { byId, kp } from "../core/dom.js?v=3f6425ae";
-import { esc, KINDS, langTag, META, PALETTE, projectFormError, PUBLISH_DAYS, REQUIRED_MATERIALS, requiredValue, STAGES } from "../core/logic.js?v=0340b73a";
-import { act, mem, pc, pcolor, proj, projChannels, S, store, topicBound, ui } from "../core/store.js?v=aad1f61d";
-import { go } from "../core/router.js?v=e224d3d7";
-import * as session from "../core/session.js?v=e83a22ea";
-import { canFullscreen, haptic, inTelegram, tg } from "../core/tg.js?v=ab5bd537";
-import { confirmBox } from "../ui/confirm.js?v=10859c26";
+import { esc, KINDS, langTag, META, PALETTE, projectFormError, PUBLISH_DAYS, publishDaysLabel, REQUIRED_MATERIALS, requiredValue, STAGES } from "../core/logic.js?v=4be8f70d";
+import { act, mem, pc, pcolor, proj, projChannels, S, store, topicBound, ui } from "../core/store.js?v=c09ad039";
+import { go } from "../core/router.js?v=6023f257";
+import * as session from "../core/session.js?v=80879188";
+import { canFullscreen, haptic, inTelegram, tg } from "../core/tg.js?v=bdfba34f";
+import { confirmBox } from "../ui/confirm.js?v=51c2dc40";
 import { icon } from "../ui/icons.js?v=2008de79";
-import { emptyBlock, memberOptions, onboarding, sheetHead } from "../ui/parts.js?v=42291787";
-import { closeSheet, openSheet } from "../ui/sheet.js?v=89730db9";
+import { emptyBlock, memberOptions, onboarding, sheetHead } from "../ui/parts.js?v=638eb2a4";
+import { closeSheet, openSheet } from "../ui/sheet.js?v=69a996af";
 import { skeleton } from "../ui/skeleton.js?v=72d04fb7";
 import { toast } from "../ui/toast.js?v=c026fd86";
 
@@ -37,7 +37,7 @@ function memberActions(m) {
 function fixedDays(draft) {
   const fixed = draft.id ? PUBLISH_DAYS[draft.id] : undefined;
   if (fixed) {
-    const word = fixed === "even" ? "Чётные числа" : fixed === "odd" ? "Нечётные числа" : "Пауза — новые выпуски не выходят";
+    const word = publishDaysLabel(fixed);
     return `<label class="f"><span>Дни выхода</span><input class="inp" value="${word}" disabled></label>
       <div class="muted small">Закреплено правилом владельца: выпуск на чужой день ставит только он, с подтверждением. Поменять список — правкой кода бота.</div>`;
   }
@@ -117,7 +117,7 @@ function projectSheet(draft) {
       <label class="f"><span>Цвет проекта — полоска на карточках и точки в календаре</span><div class="swatches">${PALETTE.map((c) => `<button class="swatch ${(draft.color || draft.autoColor) === c ? "on" : ""}" style="--pc:${c}" data-act="pick-color" data-c="${c}" aria-label="цвет ${c}"></button>`).join("")}</div></label>
       <label class="f"><span>Папка проекта на Google Диске (ссылка)</span><input class="inp" data-pf="drive_folder" value="${esc(draft.drive_folder)}" placeholder="https://drive.google.com/drive/folders/…"></label>
       ${fixedDays(draft)}
-      <label class="f"><span>Выпуск каждые N дней (дата выхода нового выпуска; при чётных или нечётных числах не считается)</span><input class="inp" type="number" min="1" data-pf="cadence_days" value="${draft.cadence_days}"></label>
+      <label class="f"><span>Выпуск каждые N дней (дата выхода нового выпуска; при днях выхода не считается)</span><input class="inp" type="number" min="1" data-pf="cadence_days" value="${draft.cadence_days}"></label>
       <label class="f"><span>Озвучка: через сколько дней после сценария (0 — в тот же день; пусто — по дате выхода)</span><input class="inp" type="number" min="0" data-pf="voice_days" value="${draft.voice_days ?? ""}"></label>
       <span class="muted small">За сколько дней до выхода должен быть готов этап:</span>
       <div class="grid4">${STAGES.map((s) => `<label class="f"><span>${META[s].n}</span><input class="inp" type="number" min="0" data-pf="${s}_offset" value="${draft[s + "_offset"]}"></label>`).join("")}</div>
