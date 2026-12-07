@@ -10,7 +10,7 @@ import { questionBlock } from "../ui/question.js?v=fc120e36";
 import { toast } from "../ui/toast.js?v=c026fd86";
 import { openEpisode } from "./episode.js?v=ac0f0610";
 import { loadFolders, openFolderQuestion } from "./episodes.js?v=bd9ce303";
-import { noEmoji } from "./robot.js?v=8d4747e9";
+import { noEmoji } from "./robot.js?v=e5f73704";
 
 // ---------- «Ждёт тебя»: решения владельца в одном списке ----------
 const inbox = { data: null, error: null, loading: false, all: false };

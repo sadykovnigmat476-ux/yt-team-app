@@ -18,7 +18,7 @@ const PHASE_RU = { script: "сценарий", voice: "озвучка", montage:
 const RUN_RU = { running: "идёт", review: "ждёт тебя", done: "готово", failed: "упала", stopped: "остановлена" };
 const FAIL_RU = {
   failed: "сбой", transient: "временный сбой Claude", timeout: "вышло время", no_checkpoint: "не отправил кадры на проверку", auth: "нет входа в Claude", limit: "кончился лимит Claude",
-  no_claude: "на ПК не найден claude", stopped: "остановили", not_delivered: "не сдано", check_failed: "проверка не прошла", lost: "прогонка потерялась",
+  no_claude: "на ПК не найден claude", stopped: "остановили", not_delivered: "не сдано", check_failed: "проверка не прошла", lost: "прогонка потерялась", refusal: "ответ остановила защита модели — повтор не поможет",
 };
 const ROLLBACK_PHASES = [["script", "Сценарий"], ["voice", "Озвучка"], ["montage", "Монтаж"], ["final", "Финал"]];
 const NIGHT_PHASES = ["script"]; // зеркало domain.ts: монтаж круглосуточный с 08.11.2026
