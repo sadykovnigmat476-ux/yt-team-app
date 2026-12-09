@@ -1,15 +1,15 @@
 // «Настройки»: команда, проекты, Диск, напоминания; форма проекта.
-import { api } from "../core/api.js?v=80879188";
+import { api } from "../core/api.js?v=03a85147";
 import { byId, kp } from "../core/dom.js?v=3f6425ae";
-import { esc, KINDS, langTag, META, PALETTE, projectFormError, PUBLISH_DAYS, publishDaysLabel, REQUIRED_MATERIALS, requiredValue, STAGES } from "../core/logic.js?v=4be8f70d";
-import { act, mem, pc, pcolor, proj, projChannels, S, store, topicBound, ui } from "../core/store.js?v=c09ad039";
-import { go } from "../core/router.js?v=6023f257";
-import * as session from "../core/session.js?v=80879188";
-import { canFullscreen, haptic, inTelegram, tg } from "../core/tg.js?v=bdfba34f";
-import { confirmBox } from "../ui/confirm.js?v=51c2dc40";
+import { esc, KINDS, langTag, META, PALETTE, projectFormError, PUBLISH_DAYS, publishDaysLabel, REQUIRED_MATERIALS, requiredValue, STAGES } from "../core/logic.js?v=d2d4c13e";
+import { act, mem, pc, pcolor, proj, projChannels, S, store, topicBound, ui } from "../core/store.js?v=9c880d11";
+import { go } from "../core/router.js?v=d4227bc7";
+import * as session from "../core/session.js?v=03a85147";
+import { canFullscreen, haptic, inTelegram, tg } from "../core/tg.js?v=84f93e00";
+import { confirmBox } from "../ui/confirm.js?v=14c6a647";
 import { icon } from "../ui/icons.js?v=2008de79";
-import { emptyBlock, memberOptions, onboarding, sheetHead } from "../ui/parts.js?v=638eb2a4";
-import { closeSheet, openSheet } from "../ui/sheet.js?v=69a996af";
+import { emptyBlock, memberOptions, onboarding, sheetHead } from "../ui/parts.js?v=1ddbaae8";
+import { closeSheet, openSheet } from "../ui/sheet.js?v=3f49bae1";
 import { skeleton } from "../ui/skeleton.js?v=72d04fb7";
 import { toast } from "../ui/toast.js?v=c026fd86";
 

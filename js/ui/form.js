@@ -1,5 +1,5 @@
 // Поля форм и проверка «есть несохранённое».
-import { esc } from "../core/logic.js?v=4be8f70d";
+import { esc } from "../core/logic.js?v=d2d4c13e";
 
 /** Подпись + поле. control — готовая разметка поля. */
 export const field = (label, control, hint) =>

@@ -1,13 +1,13 @@
 // Пульт робота (владелец): все выпуски робота от темы до выкладки, расход, управление выпуском и история прогонок.
-import { api } from "../core/api.js?v=80879188";
-import { accountLabel, agoText, esc, fmt, fmtNum, RB_FILTERS, robotAccountOf, robotFilterEpisodes, robotRescue } from "../core/logic.js?v=4be8f70d";
-import { currentRoute, go } from "../core/router.js?v=6023f257";
-import { act, isBusy, pc, proj, render, S, ui } from "../core/store.js?v=c09ad039";
+import { api } from "../core/api.js?v=03a85147";
+import { accountLabel, agoText, esc, fmt, fmtNum, RB_FILTERS, robotAccountOf, robotFilterEpisodes, robotRescue } from "../core/logic.js?v=d2d4c13e";
+import { currentRoute, go } from "../core/router.js?v=d4227bc7";
+import { act, isBusy, pc, proj, render, S, ui } from "../core/store.js?v=9c880d11";
 import { icon } from "../ui/icons.js?v=2008de79";
-import { confirmBox } from "../ui/confirm.js?v=51c2dc40";
-import { sheetHead } from "../ui/parts.js?v=638eb2a4";
-import { questionBlock } from "../ui/question.js?v=fc120e36";
-import { openSheet } from "../ui/sheet.js?v=69a996af";
+import { confirmBox } from "../ui/confirm.js?v=14c6a647";
+import { sheetHead } from "../ui/parts.js?v=1ddbaae8";
+import { questionBlock } from "../ui/question.js?v=b783cdeb";
+import { openSheet } from "../ui/sheet.js?v=3f49bae1";
 import { skeleton } from "../ui/skeleton.js?v=72d04fb7";
 import { toast } from "../ui/toast.js?v=c026fd86";
 

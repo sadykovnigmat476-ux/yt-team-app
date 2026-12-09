@@ -1,5 +1,5 @@
 // Всё про Telegram: объект WebApp, тема, нативные кнопки. В браузере и на моке tg может не быть — проверки на месте.
-import { themeTokens } from "./logic.js?v=4be8f70d";
+import { themeTokens } from "./logic.js?v=d2d4c13e";
 
 export const qs = new URLSearchParams(location.search);
 export const MOCK = qs.has("mock");

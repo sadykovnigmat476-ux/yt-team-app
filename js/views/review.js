@@ -1,10 +1,10 @@
 // Проверка стоп-кадров и приёмка выпуска (владелец): кадры, красное и жёлтое по языкам, «Ок», возврат языков, «Принять несмотря на».
-import { api } from "../core/api.js?v=80879188";
-import { esc, langTag } from "../core/logic.js?v=4be8f70d";
-import { currentRoute, go } from "../core/router.js?v=6023f257";
-import { act, render, ui } from "../core/store.js?v=c09ad039";
-import { confirmBox } from "../ui/confirm.js?v=51c2dc40";
-import { emptyBlock } from "../ui/parts.js?v=638eb2a4";
+import { api } from "../core/api.js?v=03a85147";
+import { esc, langTag } from "../core/logic.js?v=d2d4c13e";
+import { currentRoute, go } from "../core/router.js?v=d4227bc7";
+import { act, render, ui } from "../core/store.js?v=9c880d11";
+import { confirmBox } from "../ui/confirm.js?v=14c6a647";
+import { emptyBlock } from "../ui/parts.js?v=1ddbaae8";
 import { icon } from "../ui/icons.js?v=2008de79";
 import { skeleton } from "../ui/skeleton.js?v=72d04fb7";
 import { toast } from "../ui/toast.js?v=c026fd86";
