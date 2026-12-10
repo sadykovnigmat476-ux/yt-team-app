@@ -1,9 +1,9 @@
 // Настройка робота по проектам (владелец): зелёное и красное из отчёта ytbot doctor, у красного — что сделать.
-import { api } from "../core/api.js?v=03a85147";
-import { agoText, esc } from "../core/logic.js?v=d2d4c13e";
-import { pc, render, S } from "../core/store.js?v=9c880d11";
+import { api } from "../core/api.js?v=db099fc6";
+import { agoText, esc } from "../core/logic.js?v=28d81507";
+import { pc, render, S } from "../core/store.js?v=2cfeba62";
 import { icon } from "../ui/icons.js?v=2008de79";
-import { emptyBlock } from "../ui/parts.js?v=1ddbaae8";
+import { emptyBlock } from "../ui/parts.js?v=ebd7964c";
 import { skeleton } from "../ui/skeleton.js?v=72d04fb7";
 import { toast } from "../ui/toast.js?v=c026fd86";
 

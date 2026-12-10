@@ -1,6 +1,6 @@
 // Транспорт к серверу. На моке вместо сети — window.MOCK_API: тот же контракт action/body.
-import { authHeaders } from "./session.js?v=03a85147";
-import { MOCK } from "./tg.js?v=84f93e00";
+import { authHeaders } from "./session.js?v=db099fc6";
+import { MOCK } from "./tg.js?v=4b602a3e";
 
 const API_URL = (window.APP_CONFIG && window.APP_CONFIG.apiUrl) || "";
 const FETCH_TIMEOUT_MS = 20000;

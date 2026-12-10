@@ -1,11 +1,11 @@
 // Настройки робота (владелец): ночное окно, повторы, потолки, «папка занята», горизонт. Неверное значение не сохраняется.
-import { api } from "../core/api.js?v=03a85147";
-import { esc } from "../core/logic.js?v=d2d4c13e";
-import { render, ui } from "../core/store.js?v=9c880d11";
+import { api } from "../core/api.js?v=db099fc6";
+import { esc } from "../core/logic.js?v=28d81507";
+import { render, ui } from "../core/store.js?v=2cfeba62";
 import { icon } from "../ui/icons.js?v=2008de79";
 import { skeleton } from "../ui/skeleton.js?v=72d04fb7";
 import { toast } from "../ui/toast.js?v=c026fd86";
-import { loadRobot } from "./robot.js?v=b6b2b32d";
+import { loadRobot } from "./robot.js?v=ad92e81a";
 
 /** Зеркало пределов domain.ts (LIMIT_RULES): здесь — быстрая проверка до отправки, последнее слово за сервером. */
 const FIELDS = [

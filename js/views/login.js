@@ -1,9 +1,9 @@
 // Вход из браузера: виджет Telegram. Весь экран — на запуске; поверх страницы — если сессия кончилась посреди работы,
 // тогда под окном остаётся всё, что введено. Внутри Telegram экрана нет: там вход незаметен.
-import { api } from "../core/api.js?v=03a85147";
-import { esc } from "../core/logic.js?v=d2d4c13e";
-import { loginNote, onLost, onRestored, login } from "../core/session.js?v=03a85147";
-import { refresh, S } from "../core/store.js?v=9c880d11";
+import { api } from "../core/api.js?v=db099fc6";
+import { esc } from "../core/logic.js?v=28d81507";
+import { loginNote, onLost, onRestored, login } from "../core/session.js?v=db099fc6";
+import { refresh, S } from "../core/store.js?v=2cfeba62";
 import { clearError } from "../ui/toast.js?v=c026fd86";
 
 const WIDGET_SRC = "https://telegram.org/js/telegram-widget.js?22";

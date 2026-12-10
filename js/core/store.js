@@ -1,9 +1,9 @@
 // Состояние приложения: S — последний ответ state, ui — выбор на экране. Отсюда же запросы-изменения.
-import { api } from "./api.js?v=03a85147";
-import * as L from "./logic.js?v=d2d4c13e";
-import { haptic, nativeProgress } from "./tg.js?v=84f93e00";
+import { api } from "./api.js?v=db099fc6";
+import * as L from "./logic.js?v=28d81507";
+import { haptic, nativeProgress } from "./tg.js?v=4b602a3e";
 import { clearError, showError, toast } from "../ui/toast.js?v=c026fd86";
-import { confirmBox } from "../ui/confirm.js?v=14c6a647";
+import { confirmBox } from "../ui/confirm.js?v=a228fe6a";
 
 export let S = null;
 

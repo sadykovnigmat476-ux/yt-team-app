@@ -1,6 +1,6 @@
 // Вопрос робота владельцу: блок с вариантами и своим ответом. Один на «Ждёт тебя», пульт и карточку выпуска.
-import { answerBody, esc } from "../core/logic.js?v=d2d4c13e";
-import { act } from "../core/store.js?v=9c880d11";
+import { answerBody, esc } from "../core/logic.js?v=28d81507";
+import { act } from "../core/store.js?v=2cfeba62";
 import { toast } from "./toast.js?v=c026fd86";
 
 /** q — { id, text, why, options }. Поле своего ответа переживает перерисовку: morph не трогает набранное. */
